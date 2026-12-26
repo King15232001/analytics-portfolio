@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yogesh Gupta · Data analytics portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      width: min(1120px, 90%);
+      color: #152f36;
+      background: #faf9f4;
+      font:
+        16px/1.55 "Segoe UI",
+        Arial,
+        sans-serif;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 22px 0;
+    }
+    header {
+      border-bottom: 1px solid #b5bfb9;
+    }
+    header b {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    header b:before {
+      content: "YG";
+      background: #174940;
+      color: #f8f4e9;
+      padding: 7px 9px;
+      font: 17px Georgia;
+      margin-right: 12px;
+    }
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    h1 {
+      font-size: clamp(42px, 6vw, 78px);
+      margin: 44px 0 18px;
+    }
+    h2 {
+      font-size: clamp(29px, 3vw, 38px);
+      margin: 12px 0;
+    }
+    p {
+      max-width: 64ch;
+      margin: 0 0 22px;
+      color: #425c5b;
+    }
+    .intro {
+      font-size: 19px;
+      max-width: 68ch;
+    }
+    section {
+      padding: 38px 0;
+      display: grid;
+      align-items: center;
+      gap: 6%;
+      grid-template-columns: 46% 48%;
+      border-top: 1px solid #b5bfb9;
+    }
+    small {
+      font-size: 12px;
+      letter-spacing: 1.45px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #964225;
+    }
+    img {
+      width: 100%;
+      display: block;
+      border: 1px solid #d5d8d1;
+      border-radius: 6px;
+    }
+    figure {
+      margin: 0;
+      padding: 18px;
+      background: #d8e8e2;
+      border-radius: 8px;
+    }
+    section:nth-of-type(2) figure {
+      background: #dee6ed;
+    }
+    section:nth-of-type(3) figure {
+      background: #f0dfcb;
+    }
+    a {
+      color: #15574d;
+      font-weight: 600;
+      text-underline-offset: 5px;
+    }
+    a:hover {
+      color: #943613;
+    }
+    nav {
+      display: grid;
+    }
+    nav a {
+      border-top: 1px solid #d5d8d1;
+      text-decoration: none;
+      padding: 10px 0;
+    }
+    nav a:after {
+      content: "↗";
+      float: right;
+    }
+    footer {
+      font-size: 14px;
+      color: #51635e;
+      border-top: 1px solid #b5bfb9;
+    }
+    @media (max-width: 760px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 26px 0;
+      }
+      figure {
+        padding: 9px;
+      }
+      header small {
+        font-size: 10px;
+      }
+      .intro {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header><b>Yogesh Gupta</b><small>Data analytics &nbsp; / &nbsp; Jaipur, India</small></header>
+  <main>
+    <h1>Analytics projects</h1>
+    <p class="intro">
+      I work with website traffic, reporting and data quality. These projects explore questions from
+      admissions and retail using simulated records and fictional policies.
+    </p>
+    <section>
+      <div>
+        <small>01 &nbsp; / &nbsp; Python, pandas, NumPy</small>
+        <h2>More applicants, fewer enrolments</h2>
+        <p>
+          Applications rose by 244, yet five fewer students enrolled. I compared offer rates and
+          acceptance across four programmes. A simple forecast missed by 86 students, which made
+          last year’s intake a useful benchmark.
+        </p>
+        <nav><a href="Admissions/Admissions.html">Explore university admissions</a></nav>
+      </div>
+      <figure>
+        <img src="Admissions/Preview.png" alt="Enrolments by year, state and programme" />
+      </figure>
+    </section>
+    <section>
+      <div>
+        <small>02 &nbsp; / &nbsp; SQL, Excel, Python, DAX</small>
+        <h2>What did retail growth cost?</h2>
+        <p>
+          Marketplace orders drove sales up, but contribution margin fell 1.4 percentage points.
+          Filter 30,939 orders by region and category or ask a question and inspect the SQL behind
+          the result.
+        </p>
+        <nav>
+          <a href="RetailLab/Dashboard.html">Sales performance dashboard</a
+          ><a href="RetailLab/Analyst.html">Retail data assistant</a>
+        </nav>
+      </div>
+      <figure>
+        <img src="RetailLab/Sales.png" alt="Retail sales and contribution by channel" />
+      </figure>
+    </section>
+    <section>
+      <div>
+        <small>03 &nbsp; / &nbsp; Node.js, NumPy, Ollama</small>
+        <h2>Kesar admissions desk</h2>
+        <p>
+          A student paid twice. Which rule applies, who can review the payment, and what happens if
+          a model is offline? Follow a case through a fictional office, from its handbook to its
+          request log.
+        </p>
+        <nav>
+          <a href="Kesar/Kesar.html#library">Hybrid policy search</a
+          ><a href="Kesar/Kesar.html#cases">Multi-agent case workflow</a
+          ><a href="Kesar/Kesar.html#routing">Model gateway and failover</a>
+        </nav>
+      </div>
+      <figure><img src="Kesar/Library.png" alt="Kesar policy search with ranked sources" /></figure>
+    </section>
+  </main>
+  <footer>
+    Browser demos use local calculations and simulated providers. Use fictional data only.
+    <a id="repo" href="README.md">Project notes</a>
+  </footer>
+  <script>
+    if (location.hostname.endsWith(".github.io")) {
+      let link = document.getElementById("repo");
+      link.href =
+        "https://github.com/" +
+        location.hostname.split(".")[0] +
+        "/" +
+        location.pathname.split("/")[1];
+      link.textContent = "Source on GitHub";
+    }
+  </script>
+</html>

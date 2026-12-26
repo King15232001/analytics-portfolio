@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Admissions | Yogesh Gupta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #153747;
+      background: #f5f5ef;
+      font:
+        14px "Segoe UI",
+        Arial;
+    }
+    header {
+      background: #123e45;
+      color: white;
+    }
+    nav,
+    main {
+      width: min(1160px, 94%);
+      margin: auto;
+    }
+    nav,
+    .line,
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 17px 0;
+    }
+    nav strong {
+      font: 22px Georgia;
+    }
+    nav b {
+      color: #a8ecd1;
+    }
+    nav span {
+      font-size: 13px;
+      color: #d5e6e3;
+    }
+    h1 {
+      font: 36px Georgia;
+      margin: 0 0 6px;
+    }
+    h2 {
+      font: 22px Georgia;
+      margin: 0 0 6px;
+    }
+    small,
+    footer {
+      color: #537078;
+      font-size: 13px;
+    }
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c8d6d2;
+      border-radius: 6px;
+      background: white;
+      padding: 9px;
+      cursor: pointer;
+    }
+    button:last-child {
+      background: #15484f;
+      color: white;
+    }
+    article {
+      background: white;
+      border: 1px solid #dae2de;
+      border-radius: 12px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .grid,
+    .cards {
+      display: grid;
+      gap: 14px;
+      margin: 15px 0;
+      grid-template-columns: 1.65fr 1fr;
+    }
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cards strong {
+      display: block;
+      font: 34px Georgia;
+      margin: 7px 0;
+    }
+    .cards article:last-child {
+      background: #17474b;
+      color: white;
+    }
+    .cards article:last-child small {
+      color: #cae6df;
+    }
+    .up {
+      color: #00765e;
+    }
+    .down {
+      color: #b04725;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+    }
+    text {
+      font:
+        13px "Segoe UI",
+        Arial;
+      fill: #31505a;
+    }
+    .bars {
+      background: #eaf1ed;
+      border-radius: 4px;
+      height: 7px;
+      margin: 5px 0 10px;
+    }
+    .bars div {
+      background: #168878;
+      height: 100%;
+      border-radius: 4px;
+    }
+    p,
+    footer {
+      line-height: 1.55;
+    }
+    table {
+      font-size: 14px;
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #e2ebe7;
+      text-align: right;
+      padding: 12px 8px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    th {
+      background: #eff4f0;
+      font-weight: 600;
+    }
+    .note {
+      padding: 12px 16px;
+      background: #e4eee7;
+      border-left: 3px solid #117e71;
+      line-height: 1.55;
+    }
+    footer {
+      padding: 18px 0 32px;
+    }
+    summary {
+      cursor: pointer;
+      color: #15484f;
+    }
+    #geo {
+      font-size: 13px;
+      margin-top: 14px;
+    }
+    .grid article + article {
+      padding-bottom: 8px;
+    }
+    @media (max-width: 860px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 13px;
+      }
+      .actions {
+        justify-content: start;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      nav span {
+        font-size: 11px;
+      }
+      .cards strong {
+        font-size: 28px;
+      }
+      select {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong><b>◩</b> &nbsp; Admissions Analytics</strong
+      ><span>Yogesh Gupta &nbsp; / &nbsp; Independent project &nbsp; • &nbsp; Simulated data</span>
+    </nav>
+  </header>
+  <main>
+    <div class="line" style="margin: 26px 0 18px">
+      <div>
+        <h1>University admissions</h1>
+        <small>2025 intake against 2024 &nbsp; · &nbsp; Indian health sciences programmes</small>
+      </div>
+      <div class="actions">
+        <select id="prog" aria-label="Programme">
+          <option value="">All programmes</option></select
+        ><select id="state" aria-label="State">
+          <option value="">All states</option></select
+        ><button id="reset">Reset</button><button id="export">↓ CSV</button>
+      </div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div class="note" id="insight"></div>
+    <div class="grid">
+      <article>
+        <h2>Enrolment trend</h2>
+        <small
+          >2020–2025 actuals in the simulation &nbsp; · &nbsp; Dashed line shows the 2026
+          forecast</small
+        >
+        <div id="plot"></div>
+        <div id="back"></div>
+      </article>
+      <article>
+        <h2>Where students come from</h2>
+        <small>Enrolled students and share of selected intake</small>
+        <div id="geo"></div>
+      </article>
+    </div>
+    <article>
+      <h2>Programme performance</h2>
+      <p>
+        <small
+          >Conversion = enrolled ÷ applications &nbsp; · &nbsp; Yield = enrolled ÷ offers</small
+        >
+      </p>
+      <div style="overflow: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Programme</th>
+              <th>Applications</th>
+              <th>Offers</th>
+              <th>Enrolled</th>
+              <th>Conversion</th>
+              <th>Yield</th>
+              <th>2026 forecast</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </article>
+    <footer>
+      <details>
+        <summary>Data and forecasting method</summary>
+        <p>
+          19,194 simulated applications across six annual intakes, four programmes and eight states
+          or territories. One record per application. No university or student records were used.
+          The model fits a straight line to annual enrolment counts in the selection. The backtest
+          fits 2020–24 and compares its 2025 prediction with the simulated result. This simple
+          baseline ignores capacity limits and policy changes. Small groups can be volatile.
+          Forecasts are rounded independently and may differ from the sum of programme rows. CSV
+          exports all six years in the selection.
+        </p>
+      </details>
+    </footer>
+  </main>
+  <script>
+    const data = ROWS_HERE,
+      $ = (id) => document.getElementById(id),
+      num = (v) => v.toLocaleString("en-IN"),
+      percent = (a, b) => (b ? ((100 * a) / b).toFixed(1) + "%" : "—"),
+      uniq = (a, i) => [...new Set(a.map((r) => r[i]))],
+      sum = (a) => [3, 4, 5].map((i) => a.reduce((s, r) => s + r[i], 0)),
+      trend = (a) =>
+        Array.from({ length: 6 }, (_, i) => sum(a.filter((r) => r[0] === 2020 + i))[2]);
+    function predict(y) {
+      let n = y.length,
+        c = (n - 1) / 2,
+        m = y.reduce((s, v, i) => s + (i - c) * v, 0) / ((n * (n * n - 1)) / 12);
+      return Math.max(0, Math.round(y.reduce((s, v) => s + v, 0) / n + m * (n - c)));
+    }
+    for (let [id, i] of [
+      ["prog", 1],
+      ["state", 2],
+    ]) {
+      for (let v of uniq(data, i)) $(id).add(new Option(v, v));
+      $(id).onchange = paint;
+    }
+    $("reset").onclick = () => {
+      $("prog").value = $("state").value = "";
+      paint();
+    };
+    let subset;
+    function plot(v) {
+      let max = Math.max(...v, 1) * 1.18,
+        x = (i) => 52 + i * 89,
+        y = (n) => 224 - (n / max) * 194;
+      return (
+        '<svg viewBox="0 0 630 260" role=img aria-label="Enrolment by year">' +
+        [0, 1, 2, 3, 4]
+          .map(
+            (i) =>
+              '<path d="M42 ' +
+              y((max * i) / 4) +
+              'H613" stroke="#e2e8e7"/><text x="0" y="' +
+              (y((max * i) / 4) + 4) +
+              '">' +
+              Math.round((max * i) / 4) +
+              "</text>",
+          )
+          .join("") +
+        '<polygon fill="#e3f4ed" points="52,224 ' +
+        v
+          .slice(0, 6)
+          .map((n, i) => x(i) + "," + y(n))
+          .join(" ") +
+        ' 497,224"/>' +
+        v
+          .map(
+            (n, i) =>
+              "<g>" +
+              (i
+                ? '<path d="M' +
+                  x(i - 1) +
+                  " " +
+                  y(v[i - 1]) +
+                  "L" +
+                  x(i) +
+                  " " +
+                  y(n) +
+                  '" fill="none" stroke-width="3" ' +
+                  (i == 6 ? 'stroke="#bc6624" stroke-dasharray="6 4"' : 'stroke="#107b6c"') +
+                  "/>"
+                : "") +
+              '<circle r="4" cx="' +
+              x(i) +
+              '" cy="' +
+              y(n) +
+              '" fill="' +
+              (i == 6 ? "#bc6624" : "#107b6c") +
+              '"/><text text-anchor="middle" x="' +
+              x(i) +
+              '" y="' +
+              (y(n) - 12) +
+              '">' +
+              num(n) +
+              '</text><text text-anchor="middle" x="' +
+              x(i) +
+              '" y="249">' +
+              (2020 + i) +
+              "</text></g>",
+          )
+          .join("") +
+        "</svg>"
+      );
+    }
+    function paint() {
+      subset = data.filter(
+        (r) =>
+          (!$("prog").value || $("prog").value === r[1]) &&
+          (!$("state").value || $("state").value === r[2]),
+      );
+      let now = subset.filter((r) => r[0] === 2025),
+        [a, o, e] = sum(now),
+        [b, p, h] = sum(subset.filter((r) => r[0] === 2024)),
+        v = trend(subset),
+        f = predict(v),
+        test = predict(v.slice(0, 5)),
+        d = 100 * (e / a - h / b);
+      let change = (n, u = "") =>
+        '<span class="' +
+        (n < 0 ? "down" : "up") +
+        '">' +
+        (n > 0 ? "+" : "") +
+        n +
+        u +
+        "</span> vs 2024";
+      $("cards").innerHTML = [
+        ["Applications", num(a), change(a - b)],
+        ["Enrolled", num(e), change(e - h)],
+        ["Conversion", percent(e, a), change(d.toFixed(1), " pp")],
+        ["2026 forecast", num(f), "Linear trend · 6 intakes"],
+      ]
+        .map(
+          (t) =>
+            "<article><small>" +
+            t[0] +
+            "</small><strong>" +
+            t[1] +
+            "</strong><small>" +
+            t[2] +
+            "</small></article>",
+        )
+        .join("");
+      $("insight").innerHTML =
+        "<b>Intake review</b> &nbsp; Applications " +
+        (a > b ? "rose" : a < b ? "fell" : "held steady") +
+        " from " +
+        num(b) +
+        " to " +
+        num(a) +
+        ". The offer rate moved from " +
+        percent(p, b) +
+        " to " +
+        percent(o, a) +
+        ", and offer yield moved from " +
+        percent(h, p) +
+        " to " +
+        percent(e, o) +
+        ".";
+      $("plot").innerHTML = plot([...v, f]);
+      $("back").innerHTML =
+        "<small>2025 backtest &nbsp; · &nbsp; Predicted " +
+        num(test) +
+        " &nbsp; / &nbsp; Observed " +
+        num(e) +
+        " &nbsp; / &nbsp; Absolute error " +
+        num(Math.abs(test - e)) +
+        "</small>";
+      $("geo").innerHTML = uniq(now, 2)
+        .map((k) => [k, sum(now.filter((r) => r[2] === k))[2]])
+        .sort((a, b) => b[1] - a[1])
+        .map(
+          ([k, n]) =>
+            "<div class=line><span>" +
+            k +
+            "</span><b>" +
+            n +
+            " · " +
+            percent(n, e) +
+            '</b></div><div class=bars><div style="width:' +
+            percent(n, e) +
+            '"></div></div>',
+        )
+        .join("");
+      $("rows").innerHTML = uniq(now, 1)
+        .map((k) => {
+          let [a, o, e] = sum(now.filter((r) => r[1] === k));
+          return (
+            "<tr>" +
+            [
+              k,
+              num(a),
+              o,
+              e,
+              percent(e, a),
+              percent(e, o),
+              predict(trend(subset.filter((r) => r[1] === k))),
+            ]
+              .map((v) => "<td>" + v + "</td>")
+              .join("") +
+            "</tr>"
+          );
+        })
+        .join("");
+    }
+    $("export").onclick = () => {
+      let link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob(
+          [
+            "year,programme,state,applications,offers,enrolments\n" +
+              subset.map((r) => r.join(",")).join("\n"),
+          ],
+          { type: "text/csv" },
+        ),
+      );
+      link.download = "admissions-selection.csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+    };
+    paint();
+  </script>
+</html>
