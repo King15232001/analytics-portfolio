@@ -24,6 +24,17 @@ async function main() {
         new URL(links[i]).pathname.split("/")[1],
         new URL(links[i + 1]).pathname.split("/")[2],
       );
+    for (const [i, count] of [
+      [1, 3],
+      [2, 3],
+      [0, 6],
+    ]) {
+      await p.locator("button").nth(i).click();
+      assert.equal(
+        await p.locator("article[data-area]:visible").count(),
+        count,
+      );
+    }
     if (process.env.PREVIEW)
       await p.screenshot({ path: process.env.PREVIEW, fullPage: true });
     await p.setViewportSize({ width: 390, height: 800 });

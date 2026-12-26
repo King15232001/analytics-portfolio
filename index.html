@@ -1,369 +1,449 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
-  <title>Yogesh Gupta · Data analytics portfolio</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0 auto;
-      width: min(1120px, 90%);
-      color: #152f36;
-      background: #faf9f4;
-      font:
-        16px/1.55 "Segoe UI",
-        Arial,
-        sans-serif;
-    }
-    header,
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding: 22px 0;
-    }
-    header {
-      border-bottom: 1px solid #b5bfb9;
-    }
-    header b {
-      font-size: 19px;
-      letter-spacing: -0.5px;
-    }
-    header b:before {
-      content: "YG";
-      background: #174940;
-      color: #f8f4e9;
-      padding: 7px 9px;
-      font: 17px Georgia;
-      margin-right: 12px;
-    }
-    h1,
-    h2 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-    }
-    h1 {
-      font-size: clamp(42px, 6vw, 78px);
-      margin: 44px 0 18px;
-    }
-    h2 {
-      font-size: clamp(29px, 3vw, 38px);
-      margin: 12px 0;
-    }
-    p {
-      max-width: 64ch;
-      margin: 0 0 22px;
-      color: #425c5b;
-    }
-    .intro {
-      font-size: 19px;
-      max-width: 68ch;
-    }
-    section {
-      padding: 38px 0;
-      display: grid;
-      align-items: center;
-      gap: 6%;
-      grid-template-columns: 46% 48%;
-      border-top: 1px solid #b5bfb9;
-    }
-    small {
-      font-size: 12px;
-      letter-spacing: 1.45px;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: #964225;
-    }
-    img {
-      width: 100%;
-      display: block;
-      border: 1px solid #d5d8d1;
-      border-radius: 6px;
-    }
-    figure {
-      margin: 0;
-      padding: 18px;
-      background: #d8e8e2;
-      border-radius: 8px;
-    }
-    section:nth-of-type(2) figure {
-      background: #dee6ed;
-    }
-    section:nth-of-type(3) figure {
-      background: #f0dfcb;
-    }
-    a {
-      color: #15574d;
-      font-weight: 600;
-      text-underline-offset: 5px;
-    }
-    a:hover {
-      color: #943613;
-    }
-    nav {
-      display: grid;
-    }
-    nav a {
-      border-top: 1px solid #d5d8d1;
-      text-decoration: none;
-      padding: 10px 0;
-    }
-    nav a:after {
-      content: "↗";
-      float: right;
-    }
-    footer {
-      font-size: 14px;
-      color: #51635e;
-      border-top: 1px solid #b5bfb9;
-    }
-    @media (max-width: 760px) {
-      section {
-        grid-template-columns: 1fr;
-        gap: 15px;
-        padding: 26px 0;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Yogesh Gupta · Data &amp; AI portfolio</title>
+    <style>
+      * {
+        box-sizing: border-box;
       }
-      figure {
-        padding: 9px;
+      body {
+        margin: 0;
+        background: #f9f9f6;
+        color: #162323;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
       }
-      header small {
-        font-size: 10px;
+      main,
+      header,
+      footer {
+        width: min(91%, 1360px);
+        margin: auto;
+      }
+      header,
+      footer,
+      .line,
+      .who,
+      nav,
+      .tabs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid #daddd4;
+      }
+      .who {
+        font-weight: 650;
+        font-size: 19px;
+        letter-spacing: -0.04em;
+      }
+      .logo {
+        display: grid;
+        place-items: center;
+        background: #18352e;
+        color: #e1fc83;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        color: #197350;
+      }
+      .line {
+        margin: 42px 0 32px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(43px, 5vw, 76px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      h1 em {
+        color: #28735a;
       }
       .intro {
+        color: #515d57;
+        max-width: 480px;
         font-size: 16px;
+        margin-top: 14px;
       }
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px 38px;
-      margin: 34px 0 42px;
-    }
-    .projects section {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 22px 0 10px;
-      border-top: 1px solid #b5bfb9;
-    }
-    .projects figure {
-      padding: 0;
-      background: transparent;
-      margin: 0 0 18px;
-      overflow: hidden;
-      border-radius: 6px;
-      border: 1px solid #dbdbd3;
-    }
-    .projects img {
-      width: 100%;
-      aspect-ratio: 1.83;
-      object-fit: cover;
-      object-position: top;
-      border: 0;
-      border-radius: 0;
-    }
-    .projects h2 {
-      font-size: 31px;
-      margin: 9px 0 12px;
-    }
-    .projects p {
-      margin-bottom: 15px;
-    }
-    .projects nav {
-      display: flex;
-      gap: 25px;
-      margin-top: auto;
-      align-items: center;
-    }
-    .projects nav a {
-      border: 0;
-      padding: 5px 0;
-    }
-    .projects nav a:after {
-      padding-left: 8px;
-    }
-    .projects nav a:last-child {
-      color: #536660;
-    }
-    .projects a:focus-visible {
-      outline: 2px solid currentColor;
-    }
-    @media (max-width: 780px) {
-      .projects {
-        grid-template-columns: 1fr;
-        gap: 12px;
+      .tabs {
+        gap: 4px;
+        justify-content: start;
       }
-      .projects h2 {
-        font-size: 27px;
+      button {
+        cursor: pointer;
+        border: 1px solid transparent;
+        border-radius: 28px;
+        padding: 10px 17px;
+        font:
+          600 14px "Segoe UI",
+          sans-serif;
+        background: none;
+        color: inherit;
       }
-    }
-  </style>
-  <header>
-    <b>Yogesh Gupta</b
-    ><small>Data analytics &nbsp; / &nbsp; Jaipur, India</small>
-  </header>
-  <main>
-    <h1>Analytics projects</h1>
-    <p class="intro">
-      I work with website traffic, reporting and data quality. These six
-      independent projects use simulated records and fictional policies. Each
-      has its own demo and source code.
-    </p>
-    <div class="projects">
-      <section>
-        <figure>
-          <img src="images/1.png" alt="University admissions screenshot" />
-        </figure>
-        <small>01 &nbsp; / &nbsp; Pandas, NumPy, forecasting</small>
-        <h2>University admissions</h2>
-        <p>
-          Applications rose by 244 while enrolment fell by five. Compare four
-          programmes and see how a linear forecast performed against the
-          following intake.
-        </p>
-        <nav>
+      button:hover {
+        border-color: #9cae9c;
+      }
+      button[aria-pressed="true"] {
+        background: #173b32;
+        color: #fff;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px;
+      }
+      article {
+        border: 1px solid #dddfd7;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      article[hidden] {
+        display: none;
+      }
+      .shot {
+        display: block;
+        aspect-ratio: 1.68;
+        overflow: hidden;
+        padding: 6% 6% 0;
+      }
+      .shot img {
+        width: 100%;
+        display: block;
+        box-shadow: 0 6px 15px #0f202027;
+        border-radius: 5px;
+        transition: transform 0.25s;
+      }
+      .shot:hover img {
+        transform: translateY(-5px);
+      }
+      .summary {
+        padding: 22px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .caption,
+      .stack {
+        font:
+          12px/1.5 Consolas,
+          monospace;
+        color: #52675e;
+      }
+      .caption {
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+      }
+      h2 {
+        font-size: 29px;
+        line-height: 1.3;
+        letter-spacing: -0.05em;
+        margin: 5px 0 10px;
+      }
+      .summary p {
+        color: #495657;
+        margin-bottom: 15px;
+      }
+      .stack {
+        margin-top: auto;
+      }
+      nav {
+        border-top: 1px solid #e4e8df;
+        padding-top: 14px;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      nav a:first-child {
+        color: #146342;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        padding: 29px 0;
+        font-size: 14px;
+        color: #546258;
+      }
+      footer span {
+        max-width: 760px;
+      }
+      @media (max-width: 1020px) {
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+        }
+        .line {
+          margin: 25px 0 22px;
+        }
+        .tabs {
+          margin-top: 10px;
+        }
+      }
+      @media (max-width: 675px) {
+        .gallery {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .who {
+          font-size: 17px;
+        }
+        button {
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+        header {
+          padding: 15px 0;
+          font-size: 14px;
+        }
+        .summary {
+          padding: 19px;
+        }
+        .intro {
+          font-size: 15px;
+        }
+        .tabs {
+          gap: 1px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="who"><span class="logo">YG</span>Yogesh Gupta</div>
+      <a href="https://github.com/King15232001/">GitHub profile ↗</a>
+    </header>
+    <main>
+      <div class="line">
+        <div>
+          <h1>Data &amp; <em>AI projects</em></h1>
+          <p class="intro">
+            I work with web analytics, reporting and data quality in Jaipur.
+            These six projects explore retail and university operations.
+          </p>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter projects">
+          <button aria-pressed="true">All six</button
+          ><button aria-pressed="false">Analytics</button
+          ><button aria-pressed="false">AI systems</button>
+        </div>
+      </div>
+      <div class="gallery">
+        <article data-area="1">
           <a
+            class="shot"
             href="https://king15232001.github.io/university-admissions-analytics/"
-            aria-label="Open University admissions"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/university-admissions-analytics"
-            aria-label="Source for University admissions"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-      <section>
-        <figure>
-          <img src="images/2.png" alt="Retail sales dashboard screenshot" />
-        </figure>
-        <small>02 &nbsp; / &nbsp; SQL, Excel, DAX</small>
-        <h2>Retail sales dashboard</h2>
-        <p>
-          Sales rose 17.2%, yet contribution margin fell 1.4 percentage points.
-          Explore the channel mix and product returns across 30,939 electronics
-          orders.
-        </p>
-        <nav>
+            style="background: #cae5d8"
+            aria-label="Try Campus Atlas"
+            ><img alt="Campus Atlas app preview" src="images/1.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">01 &nbsp; / &nbsp; Admissions analytics</div>
+            <h2>Campus Atlas</h2>
+            <p>
+              Why did enrolment fall as applications rose? Compare offer rates
+              by programme and test a different intake plan for 2026.
+            </p>
+            <div class="stack">SQL · Python · Forecasting</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/university-admissions-analytics/"
+                aria-label="Open Campus Atlas"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/university-admissions-analytics"
+                aria-label="Source for Campus Atlas"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-area="1">
           <a
+            class="shot"
             href="https://king15232001.github.io/retail-sales-dashboard/"
-            aria-label="Open Retail sales dashboard"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/retail-sales-dashboard"
-            aria-label="Source for Retail sales dashboard"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-      <section>
-        <figure>
-          <img
-            src="images/3.png"
-            alt="Papertrail · Retail query assistant screenshot"
-          />
-        </figure>
-        <small>03 &nbsp; / &nbsp; Python, SQLite, Ollama</small>
-        <h2>Papertrail · Retail query assistant</h2>
-        <p>
-          Ask a question about 20,263 stationery orders. Inspect the filters,
-          query and calculation behind each answer, then export the results.
-        </p>
-        <nav>
+            style="background: #ded9ef"
+            aria-label="Try Volt"
+            ><img alt="Volt app preview" src="images/2.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">02 &nbsp; / &nbsp; Retail performance</div>
+            <h2>Volt</h2>
+            <p>
+              Sales grew 17.2% while margin fell 1.4 percentage points. Trace
+              the change across channels, products and cities.
+            </p>
+            <div class="stack">Excel · SQL · DAX</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/retail-sales-dashboard/"
+                aria-label="Open Volt"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/retail-sales-dashboard"
+                aria-label="Source for Volt"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-area="1">
           <a
+            class="shot"
             href="https://king15232001.github.io/retail-query-assistant/"
-            aria-label="Open Papertrail · Retail query assistant"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/retail-query-assistant"
-            aria-label="Source for Papertrail · Retail query assistant"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-      <section>
-        <figure>
-          <img src="images/4.png" alt="Kesar · Policy search screenshot" />
-        </figure>
-        <small>04 &nbsp; / &nbsp; BM25, NumPy, vector search</small>
-        <h2>Kesar · Policy search</h2>
-        <p>
-          A hostel deposit and a seat deposit have different rules. Compare the
-          sources and see how the search handles ambiguous questions.
-        </p>
-        <nav>
+            style="background: #e1dcf8"
+            aria-label="Try Papertrail"
+            ><img alt="Papertrail app preview" src="images/3.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">03 &nbsp; / &nbsp; Query notebook</div>
+            <h2>Papertrail</h2>
+            <p>
+              Which stationery products earn the most? Ask a question, inspect
+              the SQL and compare the results in a chart or table.
+            </p>
+            <div class="stack">SQLite · Python · Ollama</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/retail-query-assistant/"
+                aria-label="Open Papertrail"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/retail-query-assistant"
+                aria-label="Source for Papertrail"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-area="2">
           <a
+            class="shot"
             href="https://king15232001.github.io/hybrid-policy-search/"
-            aria-label="Open Kesar · Policy search"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/hybrid-policy-search"
-            aria-label="Source for Kesar · Policy search"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-      <section>
-        <figure>
-          <img
-            src="images/5.png"
-            alt="Intake Desk · Case workflow screenshot"
-          />
-        </figure>
-        <small>05 &nbsp; / &nbsp; Node.js, agent workflows</small>
-        <h2>Intake Desk · Case workflow</h2>
-        <p>
-          Two payments appear on a student’s record. Follow the handoffs from
-          record lookup to a draft reply and a staff decision.
-        </p>
-        <nav>
+            style="background: #f5d5b6"
+            aria-label="Try Kesar"
+            ><img alt="Kesar app preview" src="images/4.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">04 &nbsp; / &nbsp; Hybrid policy search</div>
+            <h2>Kesar</h2>
+            <p>
+              Compare seat and hostel deposits across four fictional handbooks.
+              Check the source passages and see how each was ranked.
+            </p>
+            <div class="stack">BM25 · Semantic search</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/hybrid-policy-search/"
+                aria-label="Open Kesar"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/hybrid-policy-search"
+                aria-label="Source for Kesar"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-area="2">
           <a
+            class="shot"
             href="https://king15232001.github.io/admissions-case-workflow/"
-            aria-label="Open Intake Desk · Case workflow"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/admissions-case-workflow"
-            aria-label="Source for Intake Desk · Case workflow"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-      <section>
-        <figure>
-          <img src="images/6.png" alt="Relay · Model gateway screenshot" />
-        </figure>
-        <small>06 &nbsp; / &nbsp; Node.js, provider routing</small>
-        <h2>Relay · Model gateway</h2>
-        <p>
-          Simulate an outage and watch the request move to a backup provider.
-          Follow usage, refunds and rate limits in the event log.
-        </p>
-        <nav>
+            style="background: #ebd5cf"
+            aria-label="Try Intake Desk"
+            ><img alt="Intake Desk app preview" src="images/5.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">05 &nbsp; / &nbsp; Case workflow</div>
+            <h2>Intake Desk</h2>
+            <p>
+              An applicant reports a duplicate fee. Check the ledger, review the
+              proposed reply and record a decision for the next person.
+            </p>
+            <div class="stack">JavaScript · Workflow rules</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/admissions-case-workflow/"
+                aria-label="Open Intake Desk"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/admissions-case-workflow"
+                aria-label="Source for Intake Desk"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-area="2">
           <a
+            class="shot"
             href="https://king15232001.github.io/llm-routing-gateway/"
-            aria-label="Open Relay · Model gateway"
-            >Live demo</a
-          ><a
-            href="https://github.com/King15232001/llm-routing-gateway"
-            aria-label="Source for Relay · Model gateway"
-            >GitHub</a
-          >
-        </nav>
-      </section>
-    </div>
-  </main>
-  <footer>
-    Browser demos use local calculations and simulated providers. Use fictional
-    data only.<a href="https://github.com/King15232001/">GitHub profile</a>
-  </footer>
+            style="background: #bcd9ee"
+            aria-label="Try Relay"
+            ><img alt="Relay app preview" src="images/6.png"
+          /></a>
+          <div class="summary">
+            <div class="caption">06 &nbsp; / &nbsp; LLM gateway</div>
+            <h2>Relay</h2>
+            <p>
+              What happens when a provider times out? Replay requests and track
+              failover, latency and each team’s remaining budget.
+            </p>
+            <div class="stack">Node.js · Rate limits</div>
+            <nav>
+              <a
+                href="https://king15232001.github.io/llm-routing-gateway/"
+                aria-label="Open Relay"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/King15232001/llm-routing-gateway"
+                aria-label="Source for Relay"
+                >GitHub ↗</a
+              >
+            </nav>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <span
+        >These demos use simulated data and fictional policies. The browser runs
+        the calculations and simulates model calls. Each repository includes
+        setup instructions.</span
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+    <script>
+      const filters = document.querySelectorAll("button");
+      filters.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            filters.forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document
+              .querySelectorAll("article")
+              .forEach((a) => (a.hidden = i > 0 && +a.dataset.area !== i));
+          }),
+      );
+    </script>
+  </body>
 </html>
