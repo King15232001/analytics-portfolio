@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
   <title>Yogesh Gupta · Data analytics portfolio</title>
   <style>
     * {
@@ -138,78 +141,229 @@
         font-size: 16px;
       }
     }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 38px;
+      margin: 34px 0 42px;
+    }
+    .projects section {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 22px 0 10px;
+      border-top: 1px solid #b5bfb9;
+    }
+    .projects figure {
+      padding: 0;
+      background: transparent;
+      margin: 0 0 18px;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #dbdbd3;
+    }
+    .projects img {
+      width: 100%;
+      aspect-ratio: 1.83;
+      object-fit: cover;
+      object-position: top;
+      border: 0;
+      border-radius: 0;
+    }
+    .projects h2 {
+      font-size: 31px;
+      margin: 9px 0 12px;
+    }
+    .projects p {
+      margin-bottom: 15px;
+    }
+    .projects nav {
+      display: flex;
+      gap: 25px;
+      margin-top: auto;
+      align-items: center;
+    }
+    .projects nav a {
+      border: 0;
+      padding: 5px 0;
+    }
+    .projects nav a:after {
+      padding-left: 8px;
+    }
+    .projects nav a:last-child {
+      color: #536660;
+    }
+    .projects a:focus-visible {
+      outline: 2px solid currentColor;
+    }
+    @media (max-width: 780px) {
+      .projects {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .projects h2 {
+        font-size: 27px;
+      }
+    }
   </style>
-  <header><b>Yogesh Gupta</b><small>Data analytics &nbsp; / &nbsp; Jaipur, India</small></header>
+  <header>
+    <b>Yogesh Gupta</b
+    ><small>Data analytics &nbsp; / &nbsp; Jaipur, India</small>
+  </header>
   <main>
     <h1>Analytics projects</h1>
     <p class="intro">
-      I work with website traffic, reporting and data quality. These projects explore questions from
-      admissions and retail using simulated records and fictional policies.
+      I work with website traffic, reporting and data quality. These six
+      independent projects use simulated records and fictional policies. Each
+      has its own demo and source code.
     </p>
-    <section>
-      <div>
-        <small>01 &nbsp; / &nbsp; Python, pandas, NumPy</small>
-        <h2>More applicants, fewer enrolments</h2>
+    <div class="projects">
+      <section>
+        <figure>
+          <img src="images/1.png" alt="University admissions screenshot" />
+        </figure>
+        <small>01 &nbsp; / &nbsp; Pandas, NumPy, forecasting</small>
+        <h2>University admissions</h2>
         <p>
-          Applications rose by 244, yet five fewer students enrolled. I compared offer rates and
-          acceptance across four programmes. A simple forecast missed by 86 students, which made
-          last year’s intake a useful benchmark.
-        </p>
-        <nav><a href="Admissions/Admissions.html">Explore university admissions</a></nav>
-      </div>
-      <figure>
-        <img src="Admissions/Preview.png" alt="Enrolments by year, state and programme" />
-      </figure>
-    </section>
-    <section>
-      <div>
-        <small>02 &nbsp; / &nbsp; SQL, Excel, Python, DAX</small>
-        <h2>What did retail growth cost?</h2>
-        <p>
-          Marketplace orders drove sales up, but contribution margin fell 1.4 percentage points.
-          Filter 30,939 orders by region and category or ask a question and inspect the SQL behind
-          the result.
+          Applications rose by 244 while enrolment fell by five. Compare four
+          programmes and see how a linear forecast performed against the
+          following intake.
         </p>
         <nav>
-          <a href="RetailLab/Dashboard.html">Sales performance dashboard</a
-          ><a href="RetailLab/Analyst.html">Retail data assistant</a>
+          <a
+            href="https://king15232001.github.io/university-admissions-analytics/"
+            aria-label="Open University admissions"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/university-admissions-analytics"
+            aria-label="Source for University admissions"
+            >GitHub</a
+          >
         </nav>
-      </div>
-      <figure>
-        <img src="RetailLab/Sales.png" alt="Retail sales and contribution by channel" />
-      </figure>
-    </section>
-    <section>
-      <div>
-        <small>03 &nbsp; / &nbsp; Node.js, NumPy, Ollama</small>
-        <h2>Kesar admissions desk</h2>
+      </section>
+      <section>
+        <figure>
+          <img src="images/2.png" alt="Retail sales dashboard screenshot" />
+        </figure>
+        <small>02 &nbsp; / &nbsp; SQL, Excel, DAX</small>
+        <h2>Retail sales dashboard</h2>
         <p>
-          A student paid twice. Which rule applies, who can review the payment, and what happens if
-          a model is offline? Follow a case through a fictional office, from its handbook to its
-          request log.
+          Sales rose 17.2%, yet contribution margin fell 1.4 percentage points.
+          Explore the channel mix and product returns across 30,939 electronics
+          orders.
         </p>
         <nav>
-          <a href="Kesar/Kesar.html#library">Hybrid policy search</a
-          ><a href="Kesar/Kesar.html#cases">Multi-agent case workflow</a
-          ><a href="Kesar/Kesar.html#routing">Model gateway and failover</a>
+          <a
+            href="https://king15232001.github.io/retail-sales-dashboard/"
+            aria-label="Open Retail sales dashboard"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/retail-sales-dashboard"
+            aria-label="Source for Retail sales dashboard"
+            >GitHub</a
+          >
         </nav>
-      </div>
-      <figure><img src="Kesar/Library.png" alt="Kesar policy search with ranked sources" /></figure>
-    </section>
+      </section>
+      <section>
+        <figure>
+          <img
+            src="images/3.png"
+            alt="Papertrail · Retail query assistant screenshot"
+          />
+        </figure>
+        <small>03 &nbsp; / &nbsp; Python, SQLite, Ollama</small>
+        <h2>Papertrail · Retail query assistant</h2>
+        <p>
+          Ask a question about 20,263 stationery orders. Inspect the filters,
+          query and calculation behind each answer, then export the results.
+        </p>
+        <nav>
+          <a
+            href="https://king15232001.github.io/retail-query-assistant/"
+            aria-label="Open Papertrail · Retail query assistant"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/retail-query-assistant"
+            aria-label="Source for Papertrail · Retail query assistant"
+            >GitHub</a
+          >
+        </nav>
+      </section>
+      <section>
+        <figure>
+          <img src="images/4.png" alt="Kesar · Policy search screenshot" />
+        </figure>
+        <small>04 &nbsp; / &nbsp; BM25, NumPy, vector search</small>
+        <h2>Kesar · Policy search</h2>
+        <p>
+          A hostel deposit and a seat deposit have different rules. Compare the
+          sources and see how the search handles ambiguous questions.
+        </p>
+        <nav>
+          <a
+            href="https://king15232001.github.io/hybrid-policy-search/"
+            aria-label="Open Kesar · Policy search"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/hybrid-policy-search"
+            aria-label="Source for Kesar · Policy search"
+            >GitHub</a
+          >
+        </nav>
+      </section>
+      <section>
+        <figure>
+          <img
+            src="images/5.png"
+            alt="Intake Desk · Case workflow screenshot"
+          />
+        </figure>
+        <small>05 &nbsp; / &nbsp; Node.js, agent workflows</small>
+        <h2>Intake Desk · Case workflow</h2>
+        <p>
+          Two payments appear on a student’s record. Follow the handoffs from
+          record lookup to a draft reply and a staff decision.
+        </p>
+        <nav>
+          <a
+            href="https://king15232001.github.io/admissions-case-workflow/"
+            aria-label="Open Intake Desk · Case workflow"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/admissions-case-workflow"
+            aria-label="Source for Intake Desk · Case workflow"
+            >GitHub</a
+          >
+        </nav>
+      </section>
+      <section>
+        <figure>
+          <img src="images/6.png" alt="Relay · Model gateway screenshot" />
+        </figure>
+        <small>06 &nbsp; / &nbsp; Node.js, provider routing</small>
+        <h2>Relay · Model gateway</h2>
+        <p>
+          Simulate an outage and watch the request move to a backup provider.
+          Follow usage, refunds and rate limits in the event log.
+        </p>
+        <nav>
+          <a
+            href="https://king15232001.github.io/llm-routing-gateway/"
+            aria-label="Open Relay · Model gateway"
+            >Live demo</a
+          ><a
+            href="https://github.com/King15232001/llm-routing-gateway"
+            aria-label="Source for Relay · Model gateway"
+            >GitHub</a
+          >
+        </nav>
+      </section>
+    </div>
   </main>
   <footer>
-    Browser demos use local calculations and simulated providers. Use fictional data only.
-    <a id="repo" href="README.md">Project notes</a>
+    Browser demos use local calculations and simulated providers. Use fictional
+    data only.<a href="https://github.com/King15232001/">GitHub profile</a>
   </footer>
-  <script>
-    if (location.hostname.endsWith(".github.io")) {
-      let link = document.getElementById("repo");
-      link.href =
-        "https://github.com/" +
-        location.hostname.split(".")[0] +
-        "/" +
-        location.pathname.split("/")[1];
-      link.textContent = "Source on GitHub";
-    }
-  </script>
 </html>

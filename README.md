@@ -1,38 +1,16 @@
-# Yogesh Gupta · Analytics portfolio
+# Yogesh Gupta · Data analytics
 
-A collection of six demos organised around retail reporting and university admissions. The data and policy documents are fictional. Open **index.html** from the downloaded repository to try every demo in a browser.
+[Browse the portfolio](https://king15232001.github.io/analytics-portfolio/)
 
-| Project | Question to try | Implementation |
+Six independent projects built around retail analysis, university admissions and local model operations. All data and policies are simulated. Each repository contains its own setup instructions, browser checks and example inputs.
+
+| Project | Browser demo | Source |
 | --- | --- | --- |
-| [University admissions](Admissions/README.md) | Why did enrolment fall when more people applied? | Pandas, NumPy, forecast backtesting |
-| [Retail dashboard](RetailLab/README.md) | Which channel grew fastest at a lower margin? | SQLite, JavaScript, Excel, Power Query and DAX source |
-| [Retail assistant](RetailLab/server.py) | Which marketplace category has the highest return rate? | Python, validated SQL, optional Ollama |
-| [Policy search](Kesar/src/retrieval.js) | Is the hostel deposit the same as the seat deposit? | BM25, truncated SVD, rank fusion |
-| [Case workflow](Kesar/src/workflow.js) | Who checks a duplicate payment? | Record lookup, model-assisted planning and staff decisions |
-| [Model gateway](Kesar/src/gateway.js) | What happens if a provider fails twice? | Node.js, per-team quotas and fallback routing |
+| University admissions | [Try it](https://king15232001.github.io/university-admissions-analytics/) | [Repository](https://github.com/King15232001/university-admissions-analytics) |
+| Retail sales dashboard | [Try it](https://king15232001.github.io/retail-sales-dashboard/) | [Repository](https://github.com/King15232001/retail-sales-dashboard) |
+| Papertrail · Retail query assistant | [Try it](https://king15232001.github.io/retail-query-assistant/) | [Repository](https://github.com/King15232001/retail-query-assistant) |
+| Kesar · Policy search | [Try it](https://king15232001.github.io/hybrid-policy-search/) | [Repository](https://github.com/King15232001/hybrid-policy-search) |
+| Intake Desk · Case workflow | [Try it](https://king15232001.github.io/admissions-case-workflow/) | [Repository](https://github.com/King15232001/admissions-case-workflow) |
+| Relay · Model gateway | [Try it](https://king15232001.github.io/llm-routing-gateway/) | [Repository](https://github.com/King15232001/llm-routing-gateway) |
 
-## Findings worth checking
-
-- **Admissions.** In the 2025 holdout, repeating the previous year's enrolment beat the linear forecast. The two predictions missed by five and 86 students respectively.
-- **Retail.** Marketplace wearables had a 4.85% contribution margin. The order data supports a comparison across channels but cannot show how many visitors left without ordering.
-- **Kesar.** A missing citation is enough to withhold a generated draft. The staff desk can still inspect the policy text and record a review decision.
-
-## Run locally
-
-The browser versions need no installation. They run calculations and simulations on the device. GitHub Pages cannot run the Python or Node services. Follow the [retail guide](RetailLab/README.md) and [Kesar guide](Kesar/README.md) for local inference.
-
-Use Python 3.10+ and Node 20+ for development. The admissions and Kesar builders use NumPy, and admissions also uses pandas. The browser checks require Google Chrome and the Playwright npm package.
-
-    python -m pip install numpy pandas
-    npm install --no-save --package-lock=false playwright
-    cd Admissions
-    node browser-check.cjs
-    cd ../RetailLab
-    node test_ui.cjs
-    python verify.py --http
-    cd ../Kesar
-    node tests.cjs
-    node evaluate.cjs
-    node browser-check.cjs
-
-Use fictional inputs only. Local case history stays in browser storage or in an ignored state file. No personal records, credentials or model weights belong in this repository.
+The public demos run in a browser. The separate repositories contain the optional local services. This repository hosts the project directory and redirects older demo links. Run `npm install --no-save --package-lock=false playwright` and `node check-site.cjs` with Chrome installed to verify the directory.

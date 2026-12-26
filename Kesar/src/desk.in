@@ -1,9 +1,0 @@
-'use strict';
-function createDesk(index, state, call, save=()=>{}, clock=Date.now) {
-  const {docs, stop, alias, weights} = index;
-/*gateway*/
-/*retrieval*/
-/*workflow*/
-  return {ask,search,route,teams,account,openCase,decide,state,get};
-}
-if(typeof module!=='undefined')module.exports=createDesk;
